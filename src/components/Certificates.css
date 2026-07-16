@@ -1,0 +1,170 @@
+/* ============================================================
+   CERTIFICATES
+   ============================================================ */
+
+/* Desktop: 3 columnas */
+.certificates__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* Card */
+.cert-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.cert-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(56,189,248,0.08);
+}
+
+/* Header */
+.cert-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cert-card__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+/* Ícono */
+.cert-card__icon {
+  width: 46px;
+  height: 46px;
+  background: var(--accent-glow);
+  border: 1px solid var(--border-accent);
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Info */
+.cert-card__info { flex: 1; }
+
+.cert-card__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+.cert-card__institution {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+.cert-card__year {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-glow);
+  border: 1px solid var(--border-accent);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+}
+.cert-card__hours {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* Asignaturas */
+.cert-card__subjects {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cert-card__subjects li {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  padding-left: 13px;
+  position: relative;
+  line-height: 1.5;
+}
+.cert-card__subjects li::before {
+  content: '·';
+  position: absolute;
+  left: 3px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Código verificación */
+.cert-card__code {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-top: 6px;
+  word-break: break-all;
+}
+.cert-card__code span {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Acciones */
+.cert-card__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cert-card__btn {
+  flex: 1;
+  justify-content: center;
+  font-size: 0.8rem;
+  padding: 9px 10px;
+  min-height: 40px;
+  min-width: 0;
+}
+.cert-card__soon {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+  align-self: center;
+}
+
+/* ============================================================
+   TABLET — 2 columnas
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .certificates__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+/* ============================================================
+   MÓVIL — 1 columna
+   ============================================================ */
+
+@media (max-width: 560px) {
+  .certificates__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .cert-card { padding: 18px 16px; }
+
+  /* Botones apilados en pantallas muy pequeñas */
+  .cert-card__actions { flex-direction: column; }
+  .cert-card__btn { width: 100%; }
+}

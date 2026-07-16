@@ -1,0 +1,110 @@
+/* ============================================================
+   ABOUT
+   ============================================================ */
+
+/* La sección ya tiene display:flex + align-items:center desde App.css */
+.about > .section-container {
+  width: 100%;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.about__text h2 { margin-bottom: 10px; }
+
+.about__paragraph {
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  font-size: clamp(0.9rem, 1.8vw, 1rem);
+  line-height: 1.8;
+}
+.about__paragraph strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.about__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+/* Cards de áreas */
+.about__cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.about__card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.about__card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(56,189,248,0.08);
+}
+
+.about__card-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.about__card-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+.about__card-desc {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* ============================================================
+   MÓVIL
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .about__cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .about__card { padding: 14px 12px; gap: 10px; }
+  .about__card-icon { font-size: 1.3rem; }
+
+  .about__actions {
+    flex-direction: column;
+  }
+  .about__actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .about__cards { grid-template-columns: 1fr; }
+}

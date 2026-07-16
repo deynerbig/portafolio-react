@@ -1,0 +1,89 @@
+/* ============================================================
+   APP LAYOUT — Secciones con espacio propio, estilo Apple
+   ============================================================ */
+
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+
+/* ── Cada sección ocupa su propio espacio visual ─────────── */
+
+section {
+  position: relative;
+  /* Mínimo una pantalla completa — evita que dos secciones
+     aparezcan juntas en pantalla al mismo tiempo */
+  min-height: 100vh;
+  /* Centrar contenido verticalmente */
+  display: flex;
+  align-items: center;
+  /* Padding generoso para respiración */
+  padding: 120px 0 100px;
+  isolation: isolate;
+}
+
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+/* Secciones con mucho contenido: no forzar 100vh
+   para que el contenido no quede cortado */
+#proyectos,
+#certificados {
+  min-height: auto;
+  padding: 100px 0 90px;
+  align-items: flex-start;
+}
+
+/* ── Secciones alternas ───────────────────────────────────── */
+
+.section-alt {
+  background: var(--bg-secondary);
+}
+
+.section-alt::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, var(--bg-primary), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+.section-alt::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to top, var(--bg-primary), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+.section-alt .section-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Tablet ───────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  section {
+    min-height: 90vh;
+    padding: 100px 0 80px;
+  }
+  #proyectos,
+  #certificados {
+    min-height: auto;
+    padding: 80px 0 72px;
+  }
+}
+
+/* ── Móvil — scroll libre, sin forzar altura ─────────────── */
+@media (max-width: 600px) {
+  section {
+    min-height: auto;
+    padding: 72px 0 64px;
+    align-items: flex-start;
+  }
+  #proyectos,
+  #certificados {
+    padding: 64px 0 56px;
+  }
+}

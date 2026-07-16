@@ -1,0 +1,95 @@
+/* ============================================================
+   SKILLS
+   ============================================================ */
+
+.skills > .section-container {
+  width: 100%;
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.skills__category {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 20px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.skills__category:hover {
+  border-color: var(--border-accent);
+  box-shadow: 0 8px 28px rgba(56,189,248,0.07);
+}
+
+.skills__category-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.skills__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skills__item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.skills__item-name {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.skills__item-level {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* Barra de progreso — animada por Framer Motion en Skills.jsx */
+.skills__bar {
+  height: 5px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.skills__bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+  border-radius: 3px;
+  /* width animado por Framer Motion — no usar CSS transition aquí */
+}
+
+/* ============================================================
+   TABLET — 2 columnas
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .skills__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+/* ============================================================
+   MÓVIL — 1 columna
+   ============================================================ */
+
+@media (max-width: 500px) {
+  .skills__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .skills__category { padding: 20px 16px; }
+}
